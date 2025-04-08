@@ -5,3 +5,4 @@ icingaweb2_module_packages:
   x509: icinga-x509
   businessprocess: icinga-businessprocess
   fileshipper: icingaweb2-module-fileshipper
+  vspheredb: icingaweb2-module-vspheredb
