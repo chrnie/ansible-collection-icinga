@@ -49,3 +49,35 @@
     - icinga_repo_scl|bool == true
     - ansible_distribution == "CentOS"
     - ansible_distribution_major_version < "8"
+
+# Netways Repos
+- name: Yum - download Netways GPG key
+  get_url:
+    url: "https://packages.netways.de/netways-repo.asc"
+    dest: "/tmp/netways-repo.asc"
+    mode: '0644'
+  when: netways_repo_plugins or netways_repo_extras
+
+- name: Yum - convert GPG key to dearmored format
+  command: gpg --dearmor --output /etc/pki/rpm-gpg/netways.gpg /tmp/netways-repo.asc
+  args:
+    creates: "/etc/pki/rpm-gpg/netways.gpg"
+  when: netways_repo_plugins or netways_repo_extras
+
+- name: Yum - add Netways Extras Repo
+  yum_repository:
+    name: netways-extras-release
+    description: "{{ netways_repo_yum_extras_description }}"
+    baseurl: "{{ netways_repo_yum_extras_url }}"
+    gpgcheck: yes
+    enabled: "{{ netways_repo_extras }}"
+    gpgkey: file:///etc/pki/rpm-gpg/netways.gpg
+
+- name: Yum - add Netways Plugins Repo
+  yum_repository:
+    name: netways-plugins-release
+    description: "{{ netways_repo_yum_plugins_description }}"
+    baseurl: "{{ netways_repo_yum_plugins_url }}"
+    gpgcheck: yes
+    enabled: "{{ netways_repo_plugins }}"
+    gpgkey: file:///etc/pki/rpm-gpg/netways.gpg

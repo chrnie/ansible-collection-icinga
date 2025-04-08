@@ -26,3 +26,10 @@ To use the Icinga Repository Subscription:
 icinga_repo_subscription_username: "Your username"
 icinga_repo_subscription_password: "Your password"
 ```
+
+For Netways Packages (some icingaweb module e.g.) activate this:
+
+```yaml
+netways_repo_extras: false
+netways_repo_plugins: false
+```
