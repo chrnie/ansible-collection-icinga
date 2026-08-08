@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - "Fix the :code:`insecure` setting of the Redis section in :code:`icingadb.ini`. The template checked :code:`icingadb_redis_tls_insecure` but rendered the undefined variable :code:`icingadb_redis_insecure`, so setting the documented variable aborted the run."

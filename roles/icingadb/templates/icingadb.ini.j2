@@ -51,7 +51,7 @@ redis:
   ca: {{ icingadb_redis_ca }}
 {% endif %}
 {% if icingadb_redis_tls_insecure is defined %}
-  insecure: {{ icingadb_redis_insecure }}
+  insecure: {{ icingadb_redis_tls_insecure }}
 {% endif %}
 
 logging:
